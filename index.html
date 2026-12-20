@@ -579,4 +579,38 @@ box.appendChild(d);
 });
 box.scrollLeft = scroll;
 };
+let b=document.createElement("button");
+b.textContent="📷 باركود الموقع";
+b.style.cssText="background:#111;color:#fff;border:none;padding:10px 16px;border-radius:10px;margin:10px auto;display:block;font-size:16px";
+document.body.appendChild(b);
+let box=document.createElement("div");
+box.style.cssText="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center";
+box.innerHTML='<div style="background:#fff;padding:20px;border-radius:15px;text-align:center"><h3>امسح الباركود 📷</h3><img id="qrImg" style="width:250px;height:250px"><br><br><button id="closeQr" style="background:#e00;color:#fff;border:none;padding:10px 20px;border-radius:10px">إغلاق ✖️</button></div>';
+document.body.appendChild(box);
+b.onclick=function(){
+document.getElementById("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+encodeURIComponent(location.href);
+box.style.display="flex";
+};
+box.onclick=function(e){ if(e.target==box) box.style.display="none"; };
+document.getElementById("closeQr").onclick=function(){ box.style.display="none"; };
+let closed = localStorage.getItem("closed")==="1";
+let banner=document.createElement("div");
+banner.id="closedBanner";
+banner.style.cssText="display:"+(closed?"block":"none")+";background:#e00;color:#fff;text-align:center;padding:10px;font-weight:bold;font-size:18px;position:sticky;top:0;z-index:9998";
+banner.textContent="🚫 المطعم مغلق حالياً";
+document.body.prepend(banner);
+if(isAdmin){
+let t=document.createElement("button");
+t.textContent=closed?"🟢 افتح المطعم":"🔴 اغلق المطعم";
+t.style.cssText="background:"+(closed?"#0a0":"#e00")+";color:#fff;border:none;padding:10px 16px;border-radius:10px;margin:10px auto;display:block;font-size:16px";
+document.body.appendChild(t);
+t.onclick=function(){
+closed=!closed;
+localStorage.setItem("closed",closed?"1":"0");
+banner.style.display=closed?"block":"none";
+t.textContent=closed?"🟢 افتح المطعم":"🔴 اغلق المطعم";
+t.style.background=closed?"#0a0":"#e00";
+alert(closed?"تم إغلاق المطعم":"تم فتح المطعم");
+};
+}
 </script></body></html>
