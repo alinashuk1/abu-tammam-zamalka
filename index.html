@@ -9,11 +9,13 @@
 .mealImg{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block;margin-bottom:8px;cursor:zoom-in}.topBtn{flex:1;background:#B91C1C;color:#fff;border:none;padding:13px 6px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer}.likeRow{display:flex;gap:8px;margin:8px 0}.likeBtn2{flex:1;background:#FFF1F2;color:#E11D48;border:1px solid #FECDD3;padding:10px;border-radius:999px;font-weight:800;cursor:pointer}.likeBtn2.liked{background:#E11D48;color:#fff}.commentBtn2{flex:1;background:#EEF2FF;color:#4F46E5;border:1px solid #C7D2FE;padding:10px;border-radius:999px;font-weight:800;cursor:pointer}.closedBanner{background:#111;color:#fff;text-align:center;padding:20px;border-radius:16px;margin:12px 0}.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:999px;z-index:99999;font-weight:800;box-shadow:0 4px 20px rgba(0,0,0,.3);cursor:pointer;display:none}.headerAvatar{width:118px;height:118px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.45);display:none}.headerOverlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.12) 60%,rgba(0,0,0,.25));pointer-events:none}.contactTopBtn{position:absolute;top:12px;left:12px;z-index:3;background:#fff;color:#B91C1C;border:none;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:13px}
 .commentTextArea{flex:1;padding:12px 14px;border:1px solid #eee;background:#F0F2F5;border-radius:20px;outline:none;resize:none;max-height:120px;min-height:46px;height:46px;font-size:16px;font-family:system-ui;line-height:1.5;white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;overflow-y:auto}.actionBtn{width:100%;padding:14px;border:none;border-bottom:1px solid #F3F4F6;background:#fff;text-align:right;font-size:16px;font-weight:700;cursor:pointer}
 .print-area{display:none}
+@page{size:72mm auto;margin:0}
 @media print{
-  body{background:#fff;padding:0}
+  html,body{margin:0 !important;padding:0 !important;background:#fff;height:auto !important}
   body *{visibility:hidden}
   .print-area, .print-area *{visibility:visible}
-  .print-area{display:block !important;position:absolute;top:0;left:0;right:0;width:72mm !important;margin:0 auto !important;padding:4mm !important;font-family:system-ui;text-align:center}
+  .print-area{display:block !important;position:absolute;top:0;left:0;right:0;width:72mm !important;height:auto !important;margin:0 auto !important;padding:3mm 2mm 1mm !important;font-family:system-ui;text-align:center;overflow:hidden}
+  .print-area p,.print-area h2,.print-area h3{margin:2px 0 !important;padding:0 !important;line-height:1.3}
   header,.wrap,.tabs,.modal,.admin,.stickyCart,#storyViewer,.storySection{display:none !important}
 }
 </style>
@@ -22,10 +24,9 @@
 <header><div class="headerOverlay"></div><button class="contactTopBtn" onclick="openContact()">📞 التواصل مع الإدارة</button><div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:34px 12px 18px"><img id="avatarImg" src="" class="headerAvatar"><h1>🥙 مطعم أبو تمام</h1><p id="headerStatus" style="font-size:14px">🟢 أونلاين - الطلب بيوصل فوراً</p></div><div id="headerPhones" class="phones" style="display:none;position:relative;z-index:2"></div></header>
 <div id="contactModal" class="modal hidden"><div><h3 style="margin:0">📞 التواصل مع الإدارة</h3><div id="contactPhones" class="contactList" style="margin-top:12px"></div><button class="btn gray" style="width:100%;margin-top:12px" onclick="goBack()">إغلاق ✖️</button></div></div>
 <div style="max-width:900px;margin:auto;display:flex;gap:8px;padding:8px 12px"><b id="modeLabel" class="topBtn">👤 وضع الزبون</b><button id="qrBtn" class="topBtn">📷 باركود الموقع</button><button class="topBtn" onclick="toggleMode()" style="background:#16A34A">🔑 دخول المطعم</button></div>
-<div style="max-width:900px;margin:auto;display:flex;gap:8px;padding:0 12px 8px"><button id="accountBtn" onclick="openAccount()" style="flex:1;background:#111;color:#fff;border:none;padding:12px;border-radius:14px;font-weight:800">👤 سجل حساب / دخول</button><button onclick="openAccount()" style="flex:1;background:#7C3AED;color:#fff;border:none;padding:12px;border-radius:14px;font-weight:800">📷 غير صورتك</button></div>
 <div id="qrBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;align-items:center;justify-content:center"><div style="background:#fff;padding:20px;border-radius:15px;text-align:center"><h3>امسح الباركود 📷</h3><img id="qrImg" style="width:250px;height:250px"><br><br><a id="qrDownload" download="barcode-abutammam.png" style="display:inline-block;background:#16A34A;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:800">⬇️ تحميل الباركود</a> <button onclick="printQR()" style="background:#111;color:#fff;border:none;padding:10px 16px;border-radius:10px">🖨️ طباعة</button><br><br><button onclick="goBack()" style="background:#e00;color:#fff;border:none;padding:10px 20px;border-radius:10px">إغلاق ✖️</button></div></div>
 
-<!-- ستوري المطعم بس - سحب بدون أسهم -->
+<!-- ستوري المطعم بس -->
 <div id="storyViewer" style="display:none;position:fixed;inset:0;background:#000;z-index:9999;flex-direction:column"><div id="storyProgress" style="display:flex;gap:4px;padding:10px"></div><div id="storySwipeArea" style="flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:0 10px;touch-action:pan-y"><div onclick="prevStory()" style="position:absolute;top:0;bottom:0;right:0;width:35%;z-index:5;cursor:pointer"></div><div onclick="nextStory()" style="position:absolute;top:0;bottom:0;left:0;width:35%;z-index:5;cursor:pointer"></div><img id="storyViewImg" style="max-width:100%;max-height:78vh;border-radius:12px;object-fit:contain;pointer-events:none"></div><div id="storyViewName" style="color:#fff;font-weight:800;text-align:center;padding:6px"></div><div id="storyStats" style="color:#fff;text-align:center;font-size:13px"></div><div style="display:flex;gap:8px;padding:12px;justify-content:center;flex-wrap:wrap"><button id="storyLikeBtn" onclick="likeCurrentStory()" style="background:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800">❤️ لايك</button><button onclick="downloadCurrentStory()" style="background:#F59E0B;color:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800">⬇️ تنزيل</button><button onclick="goBack()" style="background:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800">إغلاق ✖️</button></div></div>
 
 <div class="storySection"><h3>⭐ 📸 ستوريات المطعم <span style="font-size:12px;color:#888;font-weight:400">- مطعم أبو تمام</span></h3><div class="storyRow" id="storiesRow"></div></div>
@@ -42,7 +43,7 @@
 <div style="background:#E0E7FF;padding:10px;border-radius:12px;margin-top:8px"><b>🖼️ صورة غلاف المطعم</b><input type="file" id="coverFile" accept="image/*"><button class="btn" onclick="saveCover()">💾 حفظ الغلاف</button> <button class="btn red" onclick="delCover()">🗑️ حذف الغلاف</button></div>
 <div style="background:#FEF3C7;padding:10px;border-radius:12px;margin-top:8px"><b>📸 ستوريات المطعم</b><input type="file" id="storyFile" accept="image/*"><button class="btn" onclick="addStory()">➕ إضافة ستوري المطعم</button><div id="adminStories"></div></div>
 <div class="box"><h3 style="margin:0">💰 صندوق اليوم</h3><div id="salesBox">لسا ما بعت شي اليوم</div><button class="btn" style="margin-top:8px" onclick="printSales()">🖨️ طباعة تقرير الصندوق</button> <button class="btn red" onclick="manualClearBox()">🧹 تصفير الصندوق</button></div>
-<div style="background:#FEF3C7;padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>🔔 صوت الطلب: <span id="soundStatus">شغال ✅</span></b><button class="btn small" id="soundToggleBtn" onclick="toggleSound()">إيقاف الصوت</button> <button class="btn gray small" onclick="playAlertSound()">🔊 جرب الصوت</button></div>
+<div style="background:#FEF3C7;padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>🔔 صوت الطلب: <span id="soundStatus">شغال ✅</span></b><button class="btn small" id="soundToggleBtn" onclick="toggleSound()">إيقاف الصوت</button> <button class="btn gray small" onclick="playAlertSound()">🔊 جرب الصوت</button></div>
 <div style="background:#E0F2FE;padding:10px;border-radius:12px;display:flex;justify-content:space-between;align-items:center"><b>🖨️ الطباعة التلقائية: <span id="printStatus">شغالة ✅</span></b><button class="btn small" id="printToggleBtn" onclick="toggleAutoPrint()">إيقاف</button></div>
 <button class="btn gray" style="width:100%;margin-top:8px" onclick="testPrint()">🧪 جرب الطباعة</button>
 <div style="background:#F0FDF4;border:2px solid #16A34A;padding:12px;border-radius:12px;margin-top:10px"><b>💾 نسخة احتياطية</b><button class="btn" style="width:100%;margin-top:6px" onclick="backupNow()">💾 حفظ نسخة الآن</button><button class="btn gray" style="width:100%;margin-top:8px" onclick="restoreBackup()">♻️ استرجاع آخر نسخة</button><p id="backupInfo" style="font-size:12px;color:#888">لسا ما حفظت نسخة</p></div>
@@ -106,20 +107,15 @@ let defaultCats=['وجبات غربي','شاورما','فروج','بروستد',
 try{myAcc=JSON.parse(localStorage.getItem("myAccount")||"null")}catch(e){myAcc=null}
 db.ref("customers").on("value",s=>{allCustomers=s.val()||{};if(myAcc&&allCustomers[myAcc.id]){myAcc=allCustomers[myAcc.id];localStorage.setItem("myAccount",JSON.stringify(myAcc))}updateAccountBtn();if(isAdmin)renderAdminModeration()});
 db.ref("mealCommentsFB").on("value",s=>{fbComments=s.val()||{};render();if(currentCommentKey){refreshCommentsList(currentCommentKey)}});
-// لايكات الوجبات - مرة وحدة لكل زبون
 db.ref("mealLikes").on("value",s=>{mealLikes=s.val()||{};render()});
 db.ref("storyLikes").on("value",s=>{storyLikes=s.val()||{};renderStories()});
 function getMealLikeCount(key){let o=mealLikes[key];return o?Object.keys(o).length:0}
 function hasMealLiked(key){return myAcc && mealLikes[key] && mealLikes[key][myAcc.id]}
 function toggleMealLike(key){
   if(!requireLogin()) return;
-  if(hasMealLiked(key)){
-    db.ref("mealLikes/"+key+"/"+myAcc.id).remove();
-  } else {
-    db.ref("mealLikes/"+key+"/"+myAcc.id).set({name:myAcc.name,time:Date.now()});
-  }
+  if(hasMealLiked(key)){ db.ref("mealLikes/"+key+"/"+myAcc.id).remove(); }
+  else { db.ref("mealLikes/"+key+"/"+myAcc.id).set({name:myAcc.name,time:Date.now()}); }
 }
-// لايك ستوري المطعم - مرة وحدة
 function getStoryLikeCount(storyId){let o=storyLikes[storyId];return o?Object.keys(o).length:0}
 function hasStoryLiked(storyId){return myAcc && storyLikes[storyId] && storyLikes[storyId][myAcc.id]}
 function likeCurrentStory(){
@@ -137,7 +133,6 @@ function prevStory(){if(currentStoryIdx>0){currentStoryIdx--;showCurrentStory()}
 let storyTouchX=null;
 function initStorySwipe(){let area=document.getElementById('storySwipeArea');if(!area||area.dataset.init)return;area.dataset.init='1';area.addEventListener('touchstart',e=>{storyTouchX=e.touches[0].clientX},{passive:true});area.addEventListener('touchend',e=>{if(storyTouchX===null)return;let dx=e.changedTouches[0].clientX-storyTouchX;if(dx<-50)nextStory();else if(dx>50)prevStory();storyTouchX=null},{passive:true})}
 function downloadCurrentStory(){let img=document.getElementById('storyViewImg');if(!img||!img.src)return;let a=document.createElement('a');a.href=img.src;a.download='story-'+Date.now()+'.png';a.click();alert("تم التنزيل ⬇️")}
-// صلاحيات المطعم المطلقة
 function renderAdminModeration(){let box=document.getElementById('adminModeration');if(!box)return;let custs=Object.values(allCustomers);let html='<b>👥 الزباين ('+custs.length+')</b>';html+=custs.map(c=>'<div class="row"><img src="'+(c.avatar||'https://via.placeholder.com/50?text=👤')+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><span style="flex:1">'+escapeHtml(c.name)+'</span><button class="btn red small" onclick="adminDeleteCustomer(\''+c.id+'\',\''+escapeHtml(c.name)+'\')">🗑️ حذف ملفو</button><button class="btn gray small" onclick="adminDeleteCustomerAvatar(\''+c.id+'\')">🖼️ حذف صورتو</button></div>').join('')||'<p>ما في زباين</p>';html+='<br><b>💬 تعليقات الوجبات</b><div style="font-size:12px;color:#555">بتحذف أي تعليق بذيء بكبسة طويلة على التعليق - انت أدمن</div>';box.innerHTML=html}
 function adminDeleteCustomer(id,name){if(!confirm("تحذف حساب "+name+" كامل؟"))return;db.ref("customers/"+id).remove();alert("انحذف ✅")}
 function adminDeleteCustomerAvatar(id){if(!confirm("تحذف صورة هالزبون؟"))return;db.ref("customers/"+id+"/avatar").remove();alert("انحذفت صورتو ✅")}
@@ -157,22 +152,35 @@ function loginAccount(){let name=document.getElementById("accName").value.trim()
 function playAlertSound(){if(!soundOn)return;try{let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator();let g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='square';o.frequency.value=880;g.gain.value=0.2;o.start();o.stop(ctx.currentTime+0.4)}catch(e){}}
 function toggleSound(){soundOn=!soundOn;document.getElementById('soundStatus').innerText=soundOn?'شغال ✅':'واقف ⏸️';document.getElementById('soundToggleBtn').innerText=soundOn?'إيقاف الصوت':'تشغيل الصوت'}
 function toggleAutoPrint(){autoPrint=!autoPrint;document.getElementById('printStatus').innerText=autoPrint?'شغالة ✅':'واقفة ⏸️';document.getElementById('printToggleBtn').innerText=autoPrint?'إيقاف':'تشغيل'}
-function testPrint(){let o={name:'تجربة',phone:'0999999999',area:areas[0]?.name||'زملكا',deliveryFee:areas[0]?.fee||10000,addr:'عنوان تجربة',note:'تجربة',items:[{name:'وجبة تجربة',price:'50000',qty:1}],count:1,mealsTotal:50000,total:60000,time:new Date().toLocaleString('ar-SY'),deviceId:deviceId};printOrderObj(o)}
-function toggleShop(){if(!isAdmin)return;let next=!shopOpen;if(!confirm(next?'بدك تفتح المطعم؟':'بدك تسكّر المطعم؟'))return;db.ref('settings/shopOpen').set(next);db.ref('settings/closed').set(!next)}
-function toggleClosed(){db.ref('settings/closed').set(!isClosed);db.ref('settings/shopOpen').set(isClosed)}
+function testPrint(){if(!shopOpen){alert('المطعم مغلق 🔒 - ما بيطبع');return}let o={name:'تجربة',phone:'0999999999',area:areas[0]?.name||'زملكا',deliveryFee:areas[0]?.fee||10000,addr:'عنوان تجربة',note:'تجربة',items:[{name:'وجبة تجربة',price:'50000',qty:1}],count:1,mealsTotal:50000,total:60000,time:new Date().toLocaleString('ar-SY'),deviceId:deviceId};printOrderObj(o)}
+// === زبط مغلق / مفتوح - مصدر واحد بس ===
+function setShopOpen(open){
+  shopOpen=open; isClosed=!open;
+  db.ref('settings/shopOpen').set(open);
+  db.ref('settings/closed').set(!open);
+}
+function toggleShop(){if(!isAdmin)return;let next=!shopOpen;if(!confirm(next?'بدك تفتح المطعم؟':'بدك تسكّر المطعم؟'))return;setShopOpen(next)}
+function toggleClosed(){if(!isAdmin)return;setShopOpen(!shopOpen)}
 function backupNow(){let backup={meals:meals,cats:catsList,phones:phones,areas:areas,time:new Date().toLocaleString('ar-SY')};db.ref('settings/backup').set(backup);alert('تم حفظ النسخة ✅')}
 function restoreBackup(){db.ref('settings/backup').once('value',s=>{let b=s.val();if(!b)return alert('لسا ما حفظت نسخة');if(!confirm('ترجع نسخة '+b.time))return;if(b.meals)db.ref('meals').set(b.meals);if(b.cats)db.ref('settings/cats').set(b.cats);if(b.phones)db.ref('settings/phones').set(b.phones);if(b.areas)db.ref('settings/areas').set(b.areas);alert('رجعت وجباتك ✅')})}
-function renderCatsAdmin(){document.getElementById('adminCats').innerHTML=catsList.map((c,i)=>`<div class="row">${catImgs[c]?`<img src="${catImgs[c]}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:''}<span style="flex:1">📂 ${c}</span><button class="btn gray small" onclick="changeCatImg('${c}')">📷 صورة القسم</button><button class="btn red small" onclick="delCat(${i})">حذف</button></div>`).join('');document.getElementById('newCat').innerHTML=catsList.map(c=>`<option>${c}</option>`).join('')}
+function renderCatsAdmin(){let el=document.getElementById('adminCats');if(!el)return;el.innerHTML=catsList.map((c,i)=>`<div class="row">${catImgs[c]?`<img src="${catImgs[c]}" style="width:44px;height:44px;border-radius:50%;object-fit:cover">`:''}<span style="flex:1">📂 ${c}</span><button class="btn gray small" onclick="changeCatImg('${c}')">📷 صورة القسم</button><button class="btn red small" onclick="delCat(${i})">حذف</button></div>`).join('');let nc=document.getElementById('newCat');if(nc)nc.innerHTML=catsList.map(c=>`<option>${c}</option>`).join('')}
 function addCat(){let n=document.getElementById('newCatInput').value.trim();if(!n)return alert('اكتب اسم القسم');catsList.push(n);db.ref('settings/cats').set(catsList);document.getElementById('newCatInput').value=''}
 function delCat(i){let c=catsList[i];if(!confirm('تحذف قسم '+c))return;catsList.splice(i,1);db.ref('settings/cats').set(catsList);meals=meals.filter(m=>m.cat!==c);if(meals.length===0)db.ref('meals').remove();else db.ref('meals').set(meals)}
 function changeCatImg(c){let inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=function(){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=function(){catImgs[c]=r.result;db.ref('settings/catImgs').set(catImgs)};r.readAsDataURL(f)};inp.click()}
 function renderSales(){let tm=sales.reduce((s,o)=>s+parseInt(o.count||0),0);let tmm=sales.reduce((s,o)=>s+parseInt(o.mealsTotal||0),0);let td=sales.reduce((s,o)=>s+parseInt(o.deliveryFee||0),0);let ta=sales.reduce((s,o)=>s+parseInt(o.total||0),0);document.getElementById('salesBox').innerHTML=`<b>📦 طلبات: ${sales.length}</b><br><b>🍔 وجبات: ${tm}</b><br><b>💰 وجبات: ${tmm.toLocaleString()} ل.س</b><br><b>🛵 توصيل: ${td.toLocaleString()} ل.س</b><br><b>🧾 المجموع: ${ta.toLocaleString()} ل.س</b>`}
 function manualClearBox(){if(!sales.length)return alert('الصندوق فاضي');if(!confirm('تصفّر الصندوق؟'))return;db.ref('sales').remove()}
-function printSales(){let ta=sales.reduce((s,o)=>s+parseInt(o.total||0),0);let html=`<h2>مطعم أبو تمام</h2><p>عدد الطلبات: ${sales.length}</p><h2>المجموع: ${ta.toLocaleString()} ل.س</h2><p>----------------</p>`;document.getElementById('printArea').innerHTML=html;setTimeout(()=>window.print(),100)}
+function printSales(){if(!shopOpen){alert('المطعم مغلق 🔒 - ما بيطبع');return}let ta=sales.reduce((s,o)=>s+parseInt(o.total||0),0);let html=`<h2>مطعم أبو تمام</h2><p>عدد الطلبات: ${sales.length}</p><h2>المجموع: ${ta.toLocaleString()} ل.س</h2><p>----------------</p>`;document.getElementById('printArea').innerHTML=html;setTimeout(()=>window.print(),100)}
 db.ref('sales').on('value',s=>{let v=s.val();sales=v?Object.values(v):[];renderSales()});
 db.ref('settings/pass').on('value',s=>{if(s.val())adminPass=s.val()});
-db.ref('settings/shopOpen').on('value',s=>{if(s.val()===false||s.val()===true)shopOpen=s.val();else shopOpen=true;let lab=document.getElementById('shopStatusLabel');if(lab)lab.innerText=shopOpen?'مفتوح 🟢':'مغلق 🔒';let btn=document.getElementById('shopToggleBtn');if(btn)btn.innerText=shopOpen?'إغلاق المطعم 🔒':'فتح المطعم 🟢';let hs=document.getElementById('headerStatus');if(hs)hs.innerText=shopOpen?'🟢 أونلاين - الطلب بيوصل فوراً':'🔒 مغلق حالياً';render()});
-db.ref('settings/closed').on('value',s=>{isClosed=s.val()==true;let b=document.getElementById('closedBanner');if(b)b.style.display=isClosed?'block':'none';let st=document.getElementById('closedStatus');if(st)st.textContent=isClosed?'مغلق 🔴':'مفتوح 🟢';if(isClosed)shopOpen=false;});
+db.ref('settings/shopOpen').on('value',s=>{
+  if(s.val()===false||s.val()===true)shopOpen=s.val();else shopOpen=true;
+  isClosed=!shopOpen;
+  let lab=document.getElementById('shopStatusLabel');if(lab)lab.innerText=shopOpen?'مفتوح 🟢':'مغلق 🔒';
+  let btn=document.getElementById('shopToggleBtn');if(btn)btn.innerText=shopOpen?'إغلاق المطعم 🔒':'فتح المطعم 🟢';
+  let hs=document.getElementById('headerStatus');if(hs)hs.innerText=shopOpen?'🟢 أونلاين - الطلب بيوصل فوراً':'🔒 مغلق حالياً';
+  let b=document.getElementById('closedBanner');if(b)b.style.display=isClosed?'block':'none';
+  let st=document.getElementById('closedStatus');if(st)st.textContent=isClosed?'مغلق 🔴':'مفتوح 🟢';
+  render()});
 db.ref('settings/backup').on('value',s=>{let b=s.val();if(b)document.getElementById('backupInfo').innerText='آخر نسخة: '+(b.time||'')});
 db.ref('settings/cats').on('value',s=>{let v=s.val();if(!v){catsList=defaultCats;db.ref('settings/cats').set(defaultCats)}else{catsList=Object.values(v)};renderCatsAdmin();render();saveCache()});
 db.ref('settings/phones').on('value',s=>{let v=s.val();phones=v?Object.values(v):[];renderPhones()});
@@ -183,7 +191,7 @@ db.ref('settings/cover').on('value',s=>{let c=s.val()||'';let h=document.querySe
 db.ref('meals').on('value',s=>{let v=s.val();meals=v?Object.values(v):[];render();saveCache()});
 db.ref('stories').on('value',s=>{let v=s.val();stories=v?Object.values(v):[];renderStories()});
 db.ref('orders').on('value',s=>{let v=s.val();let newOrders=v?Object.entries(v).map(([k,val])=>({...val,_key:k})):[];
-if(isAdmin && newOrders.length>orders.length){playAlertSound();let o=newOrders[newOrders.length-1];if(o.status==='confirmed' && autoPrint)setTimeout(()=>printOrderObj(o),800)}
+if(isAdmin && newOrders.length>orders.length){playAlertSound();let o=newOrders[newOrders.length-1];if(o.status==='confirmed' && autoPrint && shopOpen)setTimeout(()=>printOrderObj(o),800)}
 orders=newOrders;render()});
 function openContact(){document.getElementById('contactModal').classList.remove('hidden');pushModal(function(){document.getElementById('contactModal').classList.add('hidden')})}
 function changeAvatar(){let f=document.getElementById('avatarFile').files[0];if(!f)return alert('اختار صورة');let r=new FileReader();r.onload=function(){db.ref('settings/avatar').set(r.result);alert('انحفظت ✅')};r.readAsDataURL(f)}
@@ -218,7 +226,6 @@ function changeMealImg(i){
   let inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   inp.onchange=function(){let f=inp.files[0];if(!f)return;let r=new FileReader();r.onload=function(){
     meals[i].img=r.result;
-    // كل تحديث للصورة بيرجع اللايك من الصفر
     let lk="m"+i;
     db.ref('mealLikes/'+lk).remove();
     db.ref('meals').set(meals);
@@ -231,7 +238,8 @@ function changeQty(i,d){let ex=cart.find(c=>c.idx===i);if(!ex)return;ex.qty+=d;i
 function openCheckout(){if(isDeviceBlocked())return alert("هالجهاز محظور 🚫");if(!shopOpen&&!isAdmin)return alert('المطعم مغلق 🔒');if(!cart.length)return alert('ضيف وجبة بالأول');document.getElementById('cArea').innerHTML=areas.map(a=>`<option value="${a.name}">${a.name} - ${parseInt(a.fee||0).toLocaleString()} ل.س</option>`).join('');document.getElementById('cartPreview').innerHTML=cart.map(c=>{let m=meals[c.idx];return '- '+m.name+' × '+c.qty}).join('<br>');updateCheckoutTotal();document.getElementById('checkout').classList.remove('hidden');pushModal(function(){document.getElementById('checkout').classList.add('hidden')});fillCustomerInfo();updateCheckoutTotal()}
 function confirmOrder(){if(isDeviceBlocked())return alert("هالجهاز محظور 🚫");if(!shopOpen)return alert('المطعم مغلق 🔒');let n=document.getElementById('cName').value.trim(),p=document.getElementById('cPhone').value.trim(),a=document.getElementById('cAddr').value.trim();let area=document.getElementById('cArea').value;let fee=getSelectedFee();if(!n||!p||!a)return alert('عبي الاسم و الجوال و العنوان');saveCustomerInfo(n,p,a,area);let items=cart.map(c=>({name:meals[c.idx].name,price:meals[c.idx].price,qty:c.qty}));let orderData={name:n,phone:p,area:area,deliveryFee:fee,addr:a,note:document.getElementById('cNote').value,items:items,count:calcCount(),mealsTotal:calcTotal(),total:calcTotal()+fee,time:new Date().toLocaleString('ar-SY'),status:'confirmed',deviceId:deviceId};saveOrderHistory(orderData);db.ref('orders').push(orderData);cart=[];goBack();render();let pts=getPoints();if(pts%10===0)alert('🎉 صار عندك '+pts+' نقطة - الك وجبة مجانية!');else alert('تم استلام طلبك ✅ - صار عندك '+pts+' نقطة 🎁')}
 function printOrderObj(o){
-  let html=`<h2 style="margin:0">🥙 مطعم أبو تمام</h2><p style="margin:4px 0">----------------</p><p><b>الطلب:</b> ${o.time}</p><p><b>الاسم:</b> ${o.name}</p><p><b>الجوال:</b> ${o.phone}</p><p><b>🆔 جهاز: ${shortDevice(o.deviceId||'-')}</b></p><p><b>المنطقة:</b> ${o.area||'-'} - ${parseInt(o.deliveryFee||0).toLocaleString()} ل.س</p><p><b>العنوان:</b> ${o.addr}</p><p><b>ملاحظة:</b> ${o.note||'-'}</p><p>----------------</p>${o.items.map(x=>`<p style="margin:2px 0">• ${x.name} × ${x.qty} = ${(parseInt(x.price||0)*x.qty).toLocaleString()} ل.س</p>`).join('')}<p>----------------</p><h3 style="margin:4px 0">المجموع: ${parseInt(o.total||0).toLocaleString()} ل.س</h3><p>شكراً لطلبك ❤️</p>`;
+  if(!shopOpen){alert('المطعم مغلق 🔒 - ما بيطبع');return}
+  let html=`<h2 style="margin:0">🥙 مطعم أبو تمام</h2><p style="margin:4px 0">----------------</p><p><b>الطلب:</b> ${o.time}</p><p><b>الاسم:</b> ${o.name}</p><p><b>الجوال:</b> ${o.phone}</p><p><b>🆔 جهاز: ${shortDevice(o.deviceId||'-')}</b></p><p><b>المنطقة:</b> ${o.area||'-'}</p><p><b>أجرة التوصيل:</b> ${parseInt(o.deliveryFee||0).toLocaleString()} ل.س</p><p><b>العنوان:</b> ${o.addr}</p><p><b>ملاحظة:</b> ${o.note||'-'}</p><p>----------------</p>${o.items.map(x=>`<p style="margin:2px 0">• ${x.name}</p><p style="margin:0 0 2px">الكمية: ${x.qty} × السعر: ${parseInt(x.price||0).toLocaleString()} ل.س = ${(parseInt(x.price||0)*x.qty).toLocaleString()} ل.س</p>`).join('')}<p>----------------</p><h3 style="margin:4px 0">المجموع: ${parseInt(o.total||0).toLocaleString()} ل.س</h3><p>شكراً لطلبك ❤️</p>`;
   document.getElementById('printArea').innerHTML=html;
   setTimeout(()=>window.print(),100);
 }
