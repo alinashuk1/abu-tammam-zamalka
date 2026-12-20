@@ -63,7 +63,7 @@ let replyToChat=null;
 let currentCommentKey=null;
 let commentCache={};
 function isLoggedIn(){return !!myAcc}
-function requireLogin(){if(!myAcc){alert("سجل دخول بالأول مشان تشوف أصدقائك 💬\nمتل الفيس والانستا");openAccount();return false}return true}
+function requireLogin(){if(!myAcc){alert("سجل دخول  💬\");openAccount();return false}return true}
 function logoutAccount(){if(!confirm("بدك تسجل خروج؟\nرح تختفي أصدقائك وشاتاتك لحتى ترجع تسجل دخول"))return;let name=myAcc?.name||"";myAcc=null;localStorage.removeItem("myAccount");let cb=document.getElementById("chatBtn");if(cb)cb.innerHTML='💬 شات';goBack();setTimeout(()=>{updateAccountBtn();alert("تم تسجيل خروجك يا "+name+" 👋\nرجاع سجل دخول لتشوف أصدقائك")},100)}
 function getBlocked(){try{return JSON.parse(localStorage.getItem("blocked_"+(myAcc?.id||"guest"))||"[]")}catch(e){return[]}}
 function getMuted(){try{return JSON.parse(localStorage.getItem("muted_"+(myAcc?.id||"guest"))||"[]")}catch(e){return[]}}
