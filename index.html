@@ -110,16 +110,45 @@ try{
   let cachedNoImg=JSON.parse(localStorage.getItem("cacheMealsNoImg")||"[]");
   if(cachedNoImg.length){
     meals=cachedNoImg.map(m=>({name:m.name,cat:m.cat,price:m.price,img:''}));
-    meals.forEach(async (m,idx)=>{
-      let img=await getHiddenImage('meal_'+idx);
-      if(img){m.img=img;render();}
-    });
     setTimeout(()=>render(),50);
   }
+  let cc=JSON.parse(localStorage.getItem("cacheCats")||"[]");if(cc.length)catsList=cc;
+  let cp=JSON.parse(localStorage.getItem("cachePhones")||"[]");if(cp.length)phones=cp;
+  let ca2=JSON.parse(localStorage.getItem("cacheAreas")||"[]");if(ca2.length)areas=ca2;
+  let cs=JSON.parse(localStorage.getItem("cacheStoriesNoImg")||"[]");if(cs.length)stories=cs.map(s=>({id:s.id,img:''}));
 }catch(e){}
-try{let cc=JSON.parse(localStorage.getItem("cacheCats")||"[]");if(cc.length)catsList=cc}catch(e){}
 try{let ca=localStorage.getItem("cacheAvatar");if(ca){avatarImg=ca;let im=document.getElementById('avatarImg');if(im){im.src=ca;im.style.display='block'}}}catch(e){}
-function saveCache(){try{let mealsNoImg=meals.map(m=>({name:m.name,cat:m.cat,price:m.price}));localStorage.setItem("cacheMealsNoImg",JSON.stringify(mealsNoImg));localStorage.setItem("cacheCats",JSON.stringify(catsList));if(avatarImg)localStorage.setItem("cacheAvatar",avatarImg);meals.forEach((m,idx)=>{if(m.img&&m.img.startsWith('data:')) saveHiddenImage('meal_'+idx,m.img)})}catch(e){}}
+function saveCache(){
+  try{
+    let mealsNoImg=meals.map(m=>({name:m.name,cat:m.cat,price:m.price}));
+    localStorage.setItem("cacheMealsNoImg",JSON.stringify(mealsNoImg));
+    localStorage.setItem("cacheCats",JSON.stringify(catsList));
+    localStorage.setItem("cachePhones",JSON.stringify(phones));
+    localStorage.setItem("cacheAreas",JSON.stringify(areas));
+    let noImgStories=stories.map(s=>({id:s.id}));
+    localStorage.setItem("cacheStoriesNoImg",JSON.stringify(noImgStories));
+    if(avatarImg)localStorage.setItem("cacheAvatar",avatarImg);
+    meals.forEach((m,idx)=>{if(m.img&&m.img.startsWith('data:')) saveHiddenImage('meal_'+idx,m.img)});
+    Object.keys(catImgs).forEach(catName=>{if(catImgs[catName]) saveHiddenImage('cat_'+catName,catImgs[catName])});
+    stories.forEach((s,idx)=>{if(s.img&&s.img.startsWith('data:')) saveHiddenImage('story_'+idx,s.img)});
+    let h=document.querySelector("header");
+    let coverNow=h?h.style.backgroundImage:"";
+    if(coverNow&&coverNow.includes('data:')){
+      let url=coverNow.replace('url("','').replace('")','').replace('url(','').replace(')','').replace(/"/g,'');
+      saveHiddenImage('cover_img',url);
+    }
+  }catch(e){}
+}
+async function loadAllFromHidden(){
+  try{
+    for(let i=0;i<meals.length;i++){let img=await getHiddenImage('meal_'+i);if(img)meals[i].img=img}
+    for(let catName of catsList){let img=await getHiddenImage('cat_'+catName);if(img)catImgs[catName]=img}
+    for(let i=0;i<stories.length;i++){let img=await getHiddenImage('story_'+i);if(img)stories[i].img=img}
+    let coverImg=await getHiddenImage('cover_img');
+    if(coverImg){let h=document.querySelector("header");if(h)h.style.backgroundImage="url("+coverImg+")"}
+    render();renderStories();renderCatsAdmin();renderPhones();renderAreas();
+  }catch(e){}
+}
 let defaultCats=['وجبات غربي','شاورما','فروج','بروستد','مشاوي'];
 try{myAcc=JSON.parse(localStorage.getItem("myAccount")||"null")}catch(e){myAcc=null}
 db.ref("customers").on("value",s=>{allCustomers=s.val()||{};if(myAcc&&allCustomers[myAcc.id]){myAcc=allCustomers[myAcc.id];localStorage.setItem("myAccount",JSON.stringify(myAcc))}updateAccountBtn();if(isAdmin)renderAdminModeration()});
@@ -166,13 +195,13 @@ db.ref('settings/pass').on('value',s=>{if(s.val())adminPass=s.val()});
 db.ref('settings/shopOpen').on('value',s=>{if(s.val()===false||s.val()===true)shopOpen=s.val();else shopOpen=true;isClosed=!shopOpen;let lab=document.getElementById('shopStatusLabel');if(lab)lab.innerText=shopOpen?'مفتوح 🟢':'مغلق 🔒';let btn=document.getElementById('shopToggleBtn');if(btn)btn.innerText=shopOpen?'إغلاق المطعم 🔒':'فتح المطعم 🟢';let hs=document.getElementById('headerStatus');if(hs)hs.innerText=shopOpen?'🟢 أونلاين - الطلب بيوصل فوراً':'🔒 مغلق حالياً';let b=document.getElementById('closedBanner');if(b)b.style.display=isClosed?'block':'none';let st=document.getElementById('closedStatus');if(st)st.textContent=isClosed?'مغلق 🔴':'مفتوح 🟢';render()});
 db.ref('settings/backup').on('value',s=>{let b=s.val();if(b)document.getElementById('backupInfo').innerText='آخر نسخة: '+(b.time||'')});
 db.ref('settings/cats').on('value',s=>{let v=s.val();if(!v){catsList=defaultCats;db.ref('settings/cats').set(defaultCats)}else{catsList=Object.values(v)};renderCatsAdmin();render();saveCache()});
-db.ref('settings/phones').on('value',s=>{let v=s.val();phones=v?Object.values(v):[];renderPhones()});
-db.ref('settings/areas').on('value',s=>{let v=s.val();areas=v?Object.values(v):[];renderAreas()});
-db.ref('settings/catImgs').on('value',s=>{catImgs=s.val()||{};renderCatsAdmin();render()});
+db.ref('settings/phones').on('value',s=>{let v=s.val();phones=v?Object.values(v):[];renderPhones();saveCache()});
+db.ref('settings/areas').on('value',s=>{let v=s.val();areas=v?Object.values(v):[];renderAreas();saveCache()});
+db.ref('settings/catImgs').on('value',s=>{catImgs=s.val()||{};renderCatsAdmin();render();saveCache()});
 db.ref('settings/avatar').on('value',s=>{avatarImg=s.val()||'';if(avatarImg)try{localStorage.setItem("cacheAvatar",avatarImg)}catch(e){};let im=document.getElementById('avatarImg');if(im){if(avatarImg){im.src=avatarImg;im.style.display='block'}else im.style.display='none'};renderStories()});
-db.ref('settings/cover').on('value',s=>{let c=s.val()||'';let h=document.querySelector("header");if(c)h.style.backgroundImage="url("+c+")";else h.style.backgroundImage="none"});
+db.ref('settings/cover').on('value',s=>{let c=s.val()||'';let h=document.querySelector("header");if(c)h.style.backgroundImage="url("+c+")";else h.style.backgroundImage="none";if(c)saveHiddenImage('cover_img',c);saveCache()});
 db.ref('meals').on('value',s=>{let v=s.val();meals=v?Object.values(v):[];render();saveCache()});
-db.ref('stories').on('value',s=>{let v=s.val();stories=v?Object.values(v):[];renderStories()});
+db.ref('stories').on('value',s=>{let v=s.val();stories=v?Object.values(v):[];renderStories();saveCache()});
 db.ref('orders').on('value',s=>{let v=s.val();let newOrders=v?Object.entries(v).map(([k,val])=>({...val,_key:k})):[];
 if(isAdmin && newOrders.length>orders.length){playAlertSound();let o=newOrders[newOrders.length-1];if(o.status==='confirmed' && autoPrint && shopOpen)setTimeout(()=>printOrderObj(o),800)}
 orders=newOrders;render()});
@@ -220,4 +249,5 @@ function delStory(i){if(!confirm('تحذف الستوري؟'))return;let sid=sto
 function printQR(){let src=document.getElementById('qrImg').src;if(!src)return alert('افتح الباركود بالأول');document.getElementById('printArea').innerHTML='<img src="'+src+'" style="width:55mm;height:55mm"><h2 style="margin:2px 0">مطعم أبو تمام</h2><p style="margin:0">امسح الباركود للطلب</p>';setTimeout(()=>window.print(),100)}
 document.getElementById('qrBtn').onclick=function(){let url="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data="+encodeURIComponent(location.href);document.getElementById('qrImg').src=url;document.getElementById('qrDownload').href=url;document.getElementById('qrBox').style.display="flex";pushModal(function(){document.getElementById('qrBox').style.display='none'})};
 render();
+loadAllFromHidden();
 </script></body></html>
